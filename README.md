@@ -9,8 +9,8 @@ GUI classroom app where students have avatars and can be assigned points of XP. 
 Database: Postgres
 
 Backend: Java
-> **Backend migration:** Originally built with C# (ASP.NET Core), now rebuilt in 
-> Java (Spring Boot) as part of a deliberate move toward enterprise backend 
+> **Backend migration:** Originally built with C# (ASP.NET Core), now rebuilt in
+> Java (Spring Boot) as part of a deliberate move toward enterprise backend
 > development. The C# implementation remains available on the `csharp-backend` branch.
 > The C# backend has been kept for referencing whilst migrating.
 
@@ -23,9 +23,9 @@ Frontend:
 
 Testing:
 - vitest
-- XUnit 
+- XUnit
 - CI/CD
 - Dependabot
 
 ## Features
-Students can customize their own icons, to personalise themselves in the application. 
+Students can customize their own icons, to personalise themselves in the application.

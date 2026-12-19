@@ -39,10 +39,11 @@ function Classroom() {
 		if (loading) return <div>Loading students…</div>;
 		if (error) return <div>{error}</div>;
 		if (students.length === 0) return <div>No Student added to class yet</div>;
-		return students.map((s) => (
-			<StdComp fName={s.firstName} lName={s.lastName}></StdComp>
-		));
-	} 
+		return students.map((s, idx, stds) => (
+				<StdComp fName={s.firstName} lName={s.lastName}></StdComp>
+			)
+		);
+	}
 
 
 
@@ -61,24 +62,26 @@ function Classroom() {
 				/>
 
 			</div>
-			{showOverlay && (
-				<AddAStudentOverlay onClose={() => setShowOverlay(false)} />
-			)}
+			<div className={styles.studentsArea}>
+				{showOverlay && (
+					<AddAStudentOverlay onClose={() => setShowOverlay(false)} />
+				)}
 
-			{!showOverlay && (
-				<div className='studentGrid'>
-					{renderStudents()}
-				</div>
-			)}
-
-			<div className={styles.teacherWrapper}>
-				<div className={styles.teacherIconWrapper} data-testid="teacherIconWrapper">
-					<img src={stdDefIcon} className={styles.teacherIcon} alt="teacherIcon" />
-					<img src={teachDesk} className={styles.teacherDeskIcon} alt="teacherDesk" />
-					<div className={styles.teacherName} data-testid="teacherName">Teacher</div>
+				{!showOverlay && (
+					<div className={styles.studentGrid}>
+						{renderStudents()}
+					</div>
+				)}
+			</div>
+			<div className={styles.teacherArea}>
+				<div className={styles.teacherWrapper}>
+					<div className={styles.teacherIconWrapper} data-testid="teacherIconWrapper">
+						<img src={stdDefIcon} className={styles.teacherIcon} alt="teacherIcon" />
+						<img src={teachDesk} className={styles.teacherDeskIcon} alt="teacherDesk" />
+						<div className={styles.teacherName} data-testid="teacherName">Teacher</div>
+					</div>
 				</div>
 			</div>
-
 		</div>);
 };
 

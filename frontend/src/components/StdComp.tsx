@@ -13,44 +13,28 @@ export default function StdComp({
 	fName,
 	lName,
 	iconUrl = stdIcon,
-	height = 119,
+	height = 75,
 	maxWidth = 100,
 	style
 }: StdCompProps) {
 	return (
 		<div style={{
-			position: 'absolute',
-			height: 18.65,
-			width: 8.26,
-			top: 70,
-			right: 11.18,
-			bottom: 9.28,
-			left: 80.56,
 			display: 'flex',
 			flexDirection: 'column',
 			alignItems: 'center',
-			whiteSpace: 'nowrap'
+			whiteSpace: 'nowrap',
 		}}>
-			<div style={{
-				width: 100,
-				display: 'flex',
-				flexDirection: 'column',
-				alignItems: 'center',
-				gap: 87,
-				maxWidth: 100,
-				flexShrink: 0.
-			}} data-testid="student-Icon-Wrapper">
-				<img src={iconUrl} style={{
-					height: `${height}px`,
-					maxWidth: `${maxWidth}%`,
-					alignItems: 'center',
-					justifyContent: 'center',
-					...style
-				}} alt="student-Icon" />
+			<div style={{ width: 100, maxWidth: 100, display: 'flex', justifyContent: 'center' }}
+				data-testid="student-Icon-Wrapper">
+				<img
+					src={iconUrl}
+					alt="student-Icon"
+					style={{ height: `${height}px`, maxWidth: `${maxWidth}%`, ...style }}
+				/>
 			</div>
-			<div style={{ position: 'relative',flexDirection:'row', fontSize: 12 }}>
+			<div style={{ fontSize: 18 }}>
 				{fName}, {lName}
 			</div>
-		</div >
+		</div>
 	);
 }

@@ -9,15 +9,15 @@ import type { Student } from '../types/Student';
 import { beforeEach } from 'vitest';
 
 vi.mock('../services/studentService', () => ({
-  studentService: {
-    getAll: vi.fn(),
-    create: vi.fn(),
-  },
+    studentService: {
+        getAll: vi.fn(),
+        create: vi.fn(),
+    },
 }));
 
 beforeEach(() => {
-  vi.clearAllMocks();
-  vi.mocked(studentService.getAll).mockResolvedValue([]);
+    vi.clearAllMocks();
+    vi.mocked(studentService.getAll).mockResolvedValue([]);
 });
 
 test('Check that title renders', () => {
@@ -66,8 +66,8 @@ test('shows error message when fetch fails', async () => {
 
 test('renders a row per student', async () => {
     const students: Student[] = [
-        { id: 1, fName: 'Alice', lName: 'Smith', dob:"01/02/1994" },
-        { id: 2, fName: 'Bob', lName: 'Jones', dob:'17/08/2018' },
+        { id: 1, firstName: 'Alice', lastName: 'Smith', dob: "01/02/1994" },
+        { id: 2, firstName: 'Bob', lastName: 'Jones', dob: '17/08/2018' },
     ];
     vi.mocked(studentService.getAll).mockResolvedValue(students);
 
@@ -80,7 +80,7 @@ test('renders a row per student', async () => {
 test('grid is hidden while the overlay is open', async () => {
     const user = userEvent.setup();
     vi.mocked(studentService.getAll).mockResolvedValue([
-        { id: 1, fName: 'Alice', lName: 'Smith', dob:'08/09/2002'},
+        { id: 1, firstName: 'Alice', lastName: 'Smith', dob: '08/09/2002' },
     ]);
 
     render(<MemoryRouter><Classroom /></MemoryRouter>);
